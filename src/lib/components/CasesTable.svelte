@@ -95,6 +95,7 @@
 		{
 			search: '',
 			searchScope: 'all' as SearchScope,
+			sortOrder: 'recent',
 			countries: [] as string[],
 			categories: [] as string[],
 			articles: [] as string[],
@@ -258,6 +259,7 @@
 		saved.current = {
 			search,
 			searchScope,
+			sortOrder,
 			countries,
 			categories,
 			articles,
@@ -343,6 +345,7 @@
 		if (state.visited) {
 			search = state.search;
 			searchScope = state.searchScope;
+			sortOrder = state.sortOrder === 'title' || state.sortOrder === 'oldest' ? state.sortOrder : 'recent';
 			countries = state.countries;
 			categories = state.categories;
 			articles = state.articles;
