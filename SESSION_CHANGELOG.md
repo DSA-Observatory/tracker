@@ -26,3 +26,5 @@ Verified production-configured build and bundled-worker preview: country pins re
 2026-11-27 — OpenCode · Tracker #49: Added the verified localhost screenshot to docs/screenshots for the issue-closing commit.
 
 2026-11-27 — OpenCode · Tracker #48: Exposed the existing case status in the editor, added a pending-only title badge and moved Browse cases beside desktop search. Captured localhost with an illustrative record; no database writes or application tests.
+
+2026-11-27 — OpenCode · Tracker #47: Added per-file removal and undo before saving, using named PocketBase file removals. Captured the local editor with sample files; no backend deletion exercised.

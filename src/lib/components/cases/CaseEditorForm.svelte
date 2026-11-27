@@ -55,6 +55,8 @@
 	let originatingSubmission = $state<CaseSubmissionRecord>();
 	let fileToken = $state('');
 	let existingDocuments = $state<string[]>([]);
+	let removedDocuments = $state<string[]>([]);
+	const retainedDocuments = $derived(existingDocuments.filter((name) => !removedDocuments.includes(name)));
 	let selectedDocuments = $state<File[]>([]);
 	let documentInput = $state<HTMLInputElement>();
 	let csvInput = $state<HTMLInputElement>();
@@ -75,7 +77,7 @@
 	const unsavedChangesMessage =
 		'Are you sure you want to leave? Your unsaved changes will be lost.';
 	const currentSnapshot = $derived(
-		caseEditorSnapshot(form, primarySources, secondarySources, selectedDocuments, existingDocuments)
+		caseEditorSnapshot(form, primarySources, secondarySources, selectedDocuments, retainedDocuments)
 	);
 	const hasUnsavedChanges = $derived(currentSnapshot !== savedSnapshot);
 
@@ -181,6 +183,7 @@
 				originatingSubmission = origins.items[0];
 			}
 			existingDocuments = orderedDocumentFiles(record.documents, record.document_order);
+			removedDocuments = [];
 			form = {
 				case_id: record.case_id,
 				title: record.title,
@@ -609,7 +612,7 @@
 			primary_sources: serializeSources(primarySources),
 			secondary_sources: serializeSources(secondarySources),
 			document_links: [],
-			document_order: existingDocuments,
+			document_order: retainedDocuments,
 			source_limitations: form.source_limitations.trim(),
 			editorial_notes: form.editorial_notes.trim(),
 			keywords: splitCaseFormList(form.keywords),
@@ -621,7 +624,7 @@
 			primarySources,
 			secondarySources,
 			[],
-			existingDocuments
+			retainedDocuments
 		);
 
 		try {
@@ -630,10 +633,14 @@
 				if (selectedDocuments.length) {
 					const body = new FormData();
 					appendPayload(body, payload);
+					removedDocuments.forEach((name) => body.append('documents-', name));
 					selectedDocuments.forEach((file) => body.append('documents+', file));
 					savedRecord = await pb.collection('cases').update<CaseRecord>(caseId, body);
 				} else {
-					savedRecord = await pb.collection('cases').update<CaseRecord>(caseId, payload);
+					savedRecord = await pb.collection('cases').update<CaseRecord>(caseId, {
+						...payload,
+						...(removedDocuments.length ? { 'documents-': removedDocuments } : {})
+					});
 				}
 			} else {
 				if (selectedDocuments.length) {
@@ -651,6 +658,7 @@
 			visibilityUncertain = false;
 			visibilityError = '';
 			existingDocuments = orderedDocumentFiles(savedRecord.documents, savedRecord.document_order);
+			removedDocuments = [];
 			selectedDocuments = [];
 			if (documentInput) documentInput.value = '';
 			savedSnapshot = JSON.stringify({ ...JSON.parse(submittedSnapshot), existingDocuments });
@@ -1074,8 +1082,10 @@
 								{#if existingDocuments.length}
 									<div class="mt-3 rounded-lg border border-base-300 p-3 text-sm">
 										<div class="font-semibold">Current public files</div>
+										<p class="mt-1 text-xs text-base-content/70">Saving the case permanently deletes files marked for removal.</p>
 										<ul class="mt-2 list-disc space-y-1 pl-5">
 											{#each existingDocuments as filename, index (filename)}
+												{@const removed = removedDocuments.includes(filename)}
 												<li
 													use:reorderDocument={{ pending: false, index }}
 													draggable={!saving}
@@ -1084,6 +1094,7 @@
 													<!-- eslint-disable svelte/no-navigation-without-resolve -->
 													<a
 														class="link min-w-0 break-all"
+														class:line-through={removed}
 														href={documentUrl(filename)}
 														target="_blank"
 														rel="noreferrer"
@@ -1106,6 +1117,15 @@
 															aria-label={`Move ${filename} down`}
 															onclick={() => moveDocument(false, index, index + 1)}>↓</button
 														>
+														<button type="button" class="btn btn-ghost btn-xs"
+															class:text-error={!removed}
+															disabled={saving}
+															aria-label={`${removed ? 'Undo removal of' : 'Remove'} ${filename}`}
+															onclick={() => removedDocuments = removed
+																? removedDocuments.filter((name) => name !== filename)
+																: [...removedDocuments, filename]}>
+															{removed ? 'Undo' : 'Remove'}
+														</button>
 													</span>
 												</li>
 											{/each}
