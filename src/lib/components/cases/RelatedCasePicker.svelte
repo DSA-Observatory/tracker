@@ -15,13 +15,17 @@
 	let loading = $state(true);
 	let error = $state('');
 	let search = $state('');
+	let searchInput: HTMLInputElement;
+	function normalize(text: string) {
+		return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+	}
+	const terms = $derived(normalize(search).trim().split(/\s+/));
 	const options = $derived(
-		cases.filter(
-			(item) =>
-				item.id !== caseId &&
-				!value.includes(item.id) &&
-				`${item.case_id} ${item.title}`.toLowerCase().includes(search.toLowerCase())
-		)
+		cases.filter((item) => {
+			if (item.id === caseId || value.includes(item.id)) return false;
+			const text = normalize(`${item.title} ${item.case_id}`);
+			return terms.every((term) => text.includes(term));
+		})
 	);
 
 	async function loadCases() {
@@ -66,30 +70,35 @@
 		<p class="text-sm text-base-content/60" role="status">Loading cases…</p>
 	{:else}
 		<label class="grid gap-1 text-sm">
-			<span>Find a case</span>
+			<span>Find a case by name</span>
 			<input
 				class="input w-full"
 				type="search"
+				bind:this={searchInput}
 				bind:value={search}
-				placeholder="Search by title or case ID"
+				placeholder="Type a case name or case ID"
 			/>
 		</label>
-		<label class="grid gap-1 text-sm">
-			<span>Add related case</span>
-			<select
-				class="select w-full"
-				value=""
-				onchange={(event) => {
-					const id = event.currentTarget.value;
-					if (options.some((item) => item.id === id)) value = [...value, id];
-					event.currentTarget.value = '';
-				}}
-			>
-				<option value="">{options.length ? 'Choose an existing case' : 'No matching cases'}</option>
-				{#each options as item (item.id)}<option value={item.id}
-						>{item.case_id} — {item.title}</option
-					>{/each}
-			</select>
-		</label>
+		<p class="text-xs text-base-content/70" role="status">
+			{!search.trim() ? 'Enter a name or ID to see matching cases.' : options.length ? `${options.length} ${options.length === 1 ? 'case' : 'cases'} available to add` : 'No matching cases.'}
+		</p>
+		{#if search.trim() && options.length}
+			<ul class="max-h-52 overflow-y-auto rounded-lg border border-base-300">
+				{#each options as item (item.id)}
+					<li>
+						<button type="button"
+							class="flex w-full items-center justify-between gap-3 px-3 py-2 text-left hover:bg-base-200 focus-visible:outline-offset-[-2px]"
+							aria-label={`Add ${item.title} (${item.case_id})`}
+							onclick={() => { value = [...value, item.id]; search = ''; searchInput?.focus(); }}>
+							<span class="min-w-0">
+								<span class="block text-sm font-semibold break-words">{item.title}</span>
+								<span class="block text-xs text-base-content/65">{item.case_id}</span>
+							</span>
+							<span class="text-sm font-semibold">Add</span>
+						</button>
+					</li>
+				{/each}
+			</ul>
+		{/if}
 	{/if}
 </fieldset>
