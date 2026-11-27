@@ -15,7 +15,6 @@
 		onDelete,
 		getPartyValues,
 		countryLabel,
-		getCategories,
 		getTimeline,
 		getPrimarySourcesList,
 		getSecondarySourcesList,
@@ -33,7 +32,6 @@
 		onDelete: (record: CaseRecord) => void;
 		getPartyValues: (record: CaseRecord) => string[];
 		countryLabel: (country: string) => string;
-		getCategories: (record: CaseRecord) => string[];
 		getTimeline: (record: CaseRecord) => string;
 		getPrimarySourcesList: (record: CaseRecord) => string[];
 		getSecondarySourcesList: (record: CaseRecord) => string[];
@@ -76,7 +74,6 @@
 	{/if}
 	<div class="space-y-2.5">
 		{#each virtualRows as record (record.id)}
-			{@const categories = getCategories(record)}
 			{@const primarySources = getPrimarySourcesList(record)}
 			{@const secondarySources = getSecondarySourcesList(record)}
 			{@const links = sourceLinks(record)}
@@ -186,13 +183,6 @@
 							{:else}
 								<p class="mt-2 text-[0.95rem] text-slate-500">No DSA article tagged</p>
 							{/if}
-							<div class="mt-3 space-y-1.5">
-								<p class="line-clamp-1 text-[0.95rem] text-slate-900">
-									<span class="text-xs font-normal text-slate-400">Category</span>
-									<span class="text-slate-200"> / </span>
-									<span>{categories.length ? categories.join(', ') : 'Not classified'}</span>
-								</p>
-							</div>
 						</section>
 
 						<section class="min-w-0 rounded-sm border border-slate-100 bg-white p-3">

@@ -327,13 +327,13 @@
 					<section class="rounded-2xl border border-slate-200 bg-white p-5">
 						<h2 class="font-black">Legal classification</h2>
 						<div class="mt-4 flex flex-wrap gap-2">
-							{#each [...list(submission.dsa_articles), ...list(submission.legal_areas), ...list(submission.legal_basis), ...list(submission.categories), ...list(submission.themes), ...list(submission.keywords)] as tag, index (index)}
+							{#each [...list(submission.dsa_articles), ...list(submission.legal_areas), ...list(submission.legal_basis), ...list(submission.themes), ...list(submission.keywords)] as tag, index (index)}
 								<span
 									class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700"
 									>{tag}</span
 								>
 							{/each}
-							{#if ![...list(submission.dsa_articles), ...list(submission.legal_areas), ...list(submission.legal_basis), ...list(submission.categories), ...list(submission.themes), ...list(submission.keywords)].length}
+							{#if ![...list(submission.dsa_articles), ...list(submission.legal_areas), ...list(submission.legal_basis), ...list(submission.themes), ...list(submission.keywords)].length}
 								<p class="text-sm text-slate-500">No tags submitted.</p>
 							{/if}
 						</div>

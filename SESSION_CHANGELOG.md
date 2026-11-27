@@ -32,3 +32,5 @@ Verified production-configured build and bundled-worker preview: country pins re
 2026-11-27 — OpenCode · Tracker #46: Saved the selected sort with the case workspace. Captured localhost after opening a case and returning; Title A–Z and the first result were unchanged.
 
 2026-11-27 — OpenCode · Tracker #44: Matched case-detail and overview counter typography; captured all three reported areas on localhost, including the original Austrian case.
+
+2026-11-27 — OpenCode · Tracker #43: Removed category controls, search/filter state, labels and export columns without deleting historical data. Captured the case overview and editor on localhost.

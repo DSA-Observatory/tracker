@@ -22,7 +22,6 @@
 		onToggleSaved,
 		onEdit,
 		countryLabel,
-		getCategories,
 		sourceLinks,
 		sourceLabel
 	}: {
@@ -39,7 +38,6 @@
 		onToggleSaved: (record: CaseRecord) => void;
 		onEdit: (record: CaseRecord) => void;
 		countryLabel: (country: string) => string;
-		getCategories: (record: CaseRecord) => string[];
 		sourceLinks: (record: CaseRecord) => string[];
 		sourceLabel: (url: string) => string;
 	} = $props();
@@ -65,11 +63,6 @@
 			.trim();
 	}
 
-	function categoryLabelColor(category?: string) {
-		if (category === 'Intermediary Liability') return 'bg-blue-50 text-blue-700';
-		if (category === 'Due Diligence') return 'bg-emerald-50 text-emerald-700';
-		return 'bg-slate-100 text-slate-600';
-	}
 </script>
 
 {#if loading}
@@ -87,7 +80,6 @@
 		></div>{/if}
 	<div class={layout === 'grid' ? 'grid grid-cols-1 gap-3 xl:grid-cols-2' : 'space-y-3'}>
 		{#each virtualRows as record (record.id)}
-			{@const categories = getCategories(record)}
 			{@const articles = record.dsa_articles ?? []}
 			{@const links = sourceLinks(record)}
 			{@const saved = savedCaseIds.includes(record.id)}
@@ -106,13 +98,6 @@
 					class={`relative min-w-0 pl-2 pr-12 ${layout === 'list' ? 'grid gap-4' : 'flex h-full flex-col'}`}
 				>
 					<div class={layout === 'grid' ? 'flex min-w-0 flex-1 flex-col' : 'min-w-0'}>
-						<div class="mb-2 flex flex-wrap items-center gap-2">
-							<span class={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.7rem] font-semibold ${categoryLabelColor(categories[0])}`}>
-							{#if categories[0]}
-								<span>{categories[0]}</span>
-							{/if}
-							</span>
-						</div>
 						<a
 							class="relative z-10 line-clamp-2 text-lg leading-snug font-bold tracking-tight text-slate-950"
 							href={resolve(`/cases/${record.id}`)}

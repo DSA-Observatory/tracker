@@ -33,17 +33,6 @@
 	const provisions = $derived([
 		...new Set([...list(record?.dsa_articles), ...list(record?.legal_basis)])
 	]);
-	const categories = $derived(
-		list(record?.categories).map((category) =>
-			category.toLowerCase() === 'due diligence' ? 'Due Diligence' : category
-		)
-	);
-
-	function categoryStyle(category: string) {
-		if (category === 'Intermediary Liability') return 'bg-blue-50 text-blue-700';
-		if (category === 'Due Diligence') return 'bg-emerald-50 text-emerald-700';
-		return 'bg-slate-100 text-slate-600';
-	}
 
 	function reveal(node: HTMLElement, delay = 0) {
 		if (!playEntry) return;
@@ -195,16 +184,6 @@
 		>
 			<div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
 				<div class="min-w-0 flex-1">
-					{#if categories.length}
-						<div class="mb-3 flex flex-wrap gap-2">
-							{#each [...new Set(categories)] as category (category)}
-								<span
-									class={`rounded-full px-2.5 py-1 text-xs font-semibold ${categoryStyle(category)}`}
-									>{category}</span
-								>
-							{/each}
-						</div>
-					{/if}
 					<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
 						<h1 class="text-2xl leading-snug font-bold tracking-tight text-slate-950 sm:text-3xl">
 							{record.title}
@@ -395,16 +374,6 @@
 							>
 						{/each}
 						{#if !provisions.length}<p class="text-sm text-slate-500">None recorded.</p>{/if}
-					</div>
-					<h3 class="mt-6 text-sm font-semibold">Category</h3>
-					<div class="mt-3 flex flex-wrap gap-2">
-						{#each [...new Set(categories)] as category (category)}
-							<span
-								class={`rounded-full px-3 py-1 text-xs font-semibold ${categoryStyle(category)}`}
-								>{category}</span
-							>
-						{/each}
-						{#if !categories.length}<p class="text-sm text-slate-500">None recorded.</p>{/if}
 					</div>
 				</section>
 			</aside>

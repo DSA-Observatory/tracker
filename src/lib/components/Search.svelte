@@ -94,8 +94,7 @@
 				record.jurisdiction,
 				...(record.plaintiffs ?? []),
 				...(record.defendants ?? []),
-				...(record.dsa_articles ?? []),
-				...(record.categories ?? [])
+				...(record.dsa_articles ?? [])
 			]
 				.filter(Boolean)
 				.join(' ')

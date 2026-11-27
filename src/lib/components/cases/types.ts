@@ -1,6 +1,6 @@
 import type { CaseStatus } from '$lib/database';
 
-export type FilterGroup = 'countries' | 'categories' | 'articles' | 'courts' | 'years';
+export type FilterGroup = 'countries' | 'articles' | 'courts' | 'years';
 
 export type SearchScope =
 	| 'all'
@@ -43,7 +43,6 @@ export type CaseForm = {
 	commentary: string;
 	related_cases: string[];
 	timeline: string;
-	categories: string;
 	primary_sources: string;
 	secondary_sources: string;
 	source_limitations: string;
@@ -86,7 +85,6 @@ export const emptyCaseForm = (): CaseForm => ({
 	commentary: '',
 	related_cases: [],
 	timeline: '',
-	categories: '',
 	primary_sources: '',
 	secondary_sources: '',
 	source_limitations: '',

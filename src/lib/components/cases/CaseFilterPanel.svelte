@@ -9,12 +9,10 @@
 		search,
 		activeChips,
 		countryFilterOptions,
-		categoryFilterOptions,
 		articleFilterOptions,
 		courtFilterOptions,
 		yearFilterOptions,
 		countries,
-		categories,
 		articles,
 		courts,
 		years,
@@ -30,12 +28,10 @@
 		search: string;
 		activeChips: ActiveFilterChip[];
 		countryFilterOptions: FilterOption[];
-		categoryFilterOptions: FilterOption[];
 		articleFilterOptions: FilterOption[];
 		courtFilterOptions: FilterOption[];
 		yearFilterOptions: FilterOption[];
 		countries: string[];
-		categories: string[];
 		articles: string[];
 		courts: string[];
 		years: string[];
@@ -112,15 +108,6 @@
 			selected={countries}
 			placeholder="Search countries"
 			onToggle={(value) => onToggle('countries', value)}
-		/>
-		<FilterMenu
-			label="Category"
-			icon="category"
-			variant={sidebar ? 'collapsible' : 'dropdown'}
-			options={categoryFilterOptions}
-			selected={categories}
-			placeholder="Search categories"
-			onToggle={(value) => onToggle('categories', value)}
 		/>
 		<FilterMenu
 			label="Provisions cited"

@@ -16,7 +16,6 @@
 	import IconLandmark from '~icons/lucide/landmark';
 	import IconMapPin from '~icons/lucide/map-pin';
 	import IconScale from '~icons/lucide/scale';
-	import IconTags from '~icons/lucide/tags';
 	import IconUsers from '~icons/lucide/users';
 
 	export let label: string;
@@ -24,7 +23,7 @@
 	export let selected: string[] = [];
 	export let placeholder = 'Search options';
 	export let variant: 'dropdown' | 'collapsible' = 'dropdown';
-	export let icon: 'country' | 'category' | 'articles' | 'court' | 'parties' | 'year' | undefined =
+	export let icon: 'country' | 'articles' | 'court' | 'parties' | 'year' | undefined =
 		undefined;
 	export let onToggle: (value: string) => void = () => {};
 
@@ -106,10 +105,6 @@
 	>
 		<span class="flex min-w-0 items-center gap-2 truncate">
 			{#if icon === 'country'}<IconMapPin
-					class="size-3.5 shrink-0 text-slate-400"
-					aria-hidden="true"
-				/>{/if}
-			{#if icon === 'category'}<IconTags
 					class="size-3.5 shrink-0 text-slate-400"
 					aria-hidden="true"
 				/>{/if}

@@ -16,7 +16,6 @@
 		onDelete,
 		getPartyValues,
 		countryLabel,
-		getCategories,
 		getPrimarySourcesList,
 		getSecondarySourcesList,
 		sourceLinks,
@@ -33,7 +32,6 @@
 		onDelete: (record: CaseRecord) => void;
 		getPartyValues: (record: CaseRecord) => string[];
 		countryLabel: (country: string) => string;
-		getCategories: (record: CaseRecord) => string[];
 		getPrimarySourcesList: (record: CaseRecord) => string[];
 		getSecondarySourcesList: (record: CaseRecord) => string[];
 		sourceLinks: (record: CaseRecord) => string[];
@@ -63,10 +61,6 @@
 		);
 	}
 
-	function legalTags(record: CaseRecord, categories: string[]) {
-		return [...categories, ...(record.dsa_articles ?? [])].filter(Boolean).slice(0, 7);
-	}
-
 	function formatDecisionDate(value?: string) {
 		if (!value) return '';
 		const dateOnly = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
@@ -93,8 +87,7 @@
 	{/if}
 	<div use:enterCards class="space-y-3">
 		{#each virtualRows as record (record.id)}
-			{@const categories = getCategories(record)}
-			{@const tags = legalTags(record, categories)}
+			{@const tags = (record.dsa_articles ?? []).filter(Boolean).slice(0, 7)}
 			{@const primarySources = getPrimarySourcesList(record)}
 			{@const secondarySources = getSecondarySourcesList(record)}
 			{@const links = sourceLinks(record)}
@@ -194,11 +187,11 @@
 										{tag}
 									</span>
 								{/each}
-								{#if categories.length + (record.dsa_articles?.length ?? 0) > tags.length}
+								{#if (record.dsa_articles?.length ?? 0) > tags.length}
 									<span
 										class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-500"
 									>
-										+{categories.length + (record.dsa_articles?.length ?? 0) - tags.length}
+										+{(record.dsa_articles?.length ?? 0) - tags.length}
 									</span>
 								{/if}
 							</div>

@@ -103,7 +103,6 @@
 		'legal_areas',
 		'legal_basis',
 		'case_scope',
-		'categories',
 		'keywords',
 		'primary_sources',
 		'secondary_sources',
@@ -211,7 +210,6 @@
 				commentary: record.commentary ?? '',
 				related_cases: record.related_cases ?? [],
 				timeline: record.timeline ?? '',
-				categories: joinCaseFormList(record.categories),
 				primary_sources: joinCaseFormLines(record.primary_sources),
 				secondary_sources: joinCaseFormLines(record.secondary_sources),
 				source_limitations: record.source_limitations ?? '',
@@ -485,7 +483,6 @@
 			'dsa_articles',
 			'legal_areas',
 			'legal_basis',
-			'categories',
 			'keywords'
 		].includes(field);
 	}
@@ -608,7 +605,6 @@
 			summary: form.summary.trim(),
 			commentary: form.commentary.trim(),
 			related_cases: form.related_cases.filter((id) => id !== caseId),
-			categories: splitCaseFormList(form.categories),
 			primary_sources: serializeSources(primarySources),
 			secondary_sources: serializeSources(secondarySources),
 			document_links: [],
@@ -924,7 +920,7 @@
 						<summary class="cursor-pointer text-base font-bold">
 							Relevant provisions
 							<span class="ml-2 text-sm font-normal text-base-content/60"
-								>DSA articles, tags, legal basis</span
+								>DSA articles, keywords, legal basis</span
 							>
 						</summary>
 						<div class="mt-4 grid gap-3 md:grid-cols-3">
@@ -939,14 +935,6 @@
 								/>
 							</label>
 							<label class="form-control w-full">
-								<span class="label-text mb-1 text-sm font-semibold">Category</span>
-								<input
-									class="input-bordered input input-sm w-full"
-									bind:value={form.categories}
-									placeholder="Comma separated"
-								/>
-							</label>
-							<label class="form-control w-full">
 								<span class="label-text mb-1 text-sm font-semibold">Case scope</span>
 								<input
 									class="input-bordered input input-sm w-full"
@@ -954,7 +942,7 @@
 									placeholder="private enforcement"
 								/>
 							</label>
-							<label class="form-control w-full md:col-span-2">
+							<label class="form-control w-full">
 								<span class="label-text mb-1 text-sm font-semibold">Legal areas</span>
 								<input
 									class="input-bordered input input-sm w-full"

@@ -29,7 +29,6 @@
 	} from '$lib/components/cases/types';
 	import { authStore, pb, type CaseRecord } from '$lib/database';
 
-	const categoryOptions = ['Due Diligence', 'Intermediary Liability', 'P2B', 'Other'];
 	const viewModeStorageKey = 'cases:viewMode';
 	const filterLayoutStorageKey = 'cases:filterLayout';
 	const savedCasesStorageKey = `cases:saved:v1:${pb.baseURL}`;
@@ -69,7 +68,6 @@
 			? [normalizeJurisdiction(page.url.searchParams.get('jurisdiction') as string) as string]
 			: []
 	);
-	let categories = $state<string[]>([]);
 	let articles = $state<string[]>(page.url.searchParams.has('provision') ? [page.url.searchParams.get('provision') ?? ''] : []);
 	let courts = $state<string[]>([]);
 	let years = $state<string[]>([]);
@@ -97,7 +95,6 @@
 			searchScope: 'all' as SearchScope,
 			sortOrder: 'recent',
 			countries: [] as string[],
-			categories: [] as string[],
 			articles: [] as string[],
 			courts: [] as string[],
 			years: [] as string[],
@@ -131,12 +128,6 @@
 		uniqueSorted(browseCases.map((record) => normalizeJurisdiction(record.jurisdiction)))
 	);
 	const countryFilterOptions = $derived(buildOptions('countries', availableCountries));
-	const availableCategories = $derived(
-		categoryOptions.filter((category) =>
-			browseCases.some((record) => getCategories(record).includes(category))
-		)
-	);
-	const categoryFilterOptions = $derived(buildOptions('categories', availableCategories));
 	const articleFilterOptions = $derived(
 		buildOptions(
 			'articles',
@@ -174,7 +165,6 @@
 		search,
 		searchScope,
 		countries,
-		categories,
 		articles,
 		courts,
 		years,
@@ -210,12 +200,10 @@
 		search,
 		activeChips,
 		countryFilterOptions,
-		categoryFilterOptions,
 		articleFilterOptions,
 		courtFilterOptions,
 		yearFilterOptions,
 		countries,
-		categories,
 		articles,
 		courts,
 		years,
@@ -261,7 +249,6 @@
 			searchScope,
 			sortOrder,
 			countries,
-			categories,
 			articles,
 			courts,
 			years,
@@ -347,7 +334,6 @@
 			searchScope = state.searchScope;
 			sortOrder = state.sortOrder === 'title' || state.sortOrder === 'oldest' ? state.sortOrder : 'recent';
 			countries = state.countries;
-			categories = state.categories;
 			articles = state.articles;
 			courts = state.courts;
 			years = state.years;
@@ -365,7 +351,6 @@
 			countries = [normalizeJurisdiction(page.url.searchParams.get('jurisdiction') ?? '') ?? ''];
 			search = page.url.searchParams.get('q') ?? '';
 			searchScope = 'all';
-			categories = [];
 			articles = [];
 			courts = [];
 			years = [];
@@ -375,7 +360,6 @@
 			search = '';
 			searchScope = 'all';
 			countries = [];
-			categories = [];
 			articles = [page.url.searchParams.get('provision') ?? ''];
 			courts = [];
 			years = [];
@@ -495,21 +479,6 @@
 		return cleanText(fallback) ? [cleanText(fallback)] : [];
 	}
 
-	function getCategories(record: CaseRecord) {
-		const categories = listOrFallback(record.categories);
-		const values = categories.length ? categories : (record.keywords ?? []);
-		return [
-			...new Set(
-				values.map(
-					(value) =>
-						categoryOptions.find(
-							(category) => category.toLowerCase() === value.trim().toLowerCase()
-						) ?? value.trim()
-				)
-			)
-		].filter((value) => categories.length || categoryOptions.includes(value));
-	}
-
 	function getSummarySection(record: CaseRecord, heading: string) {
 		const pattern = new RegExp(`<h3>\\s*${heading}\\s*<\\/h3>\\s*<p>(.*?)<\\/p>`, 'is');
 		const match = record.summary?.match(pattern);
@@ -602,7 +571,6 @@
 			...(record.dsa_articles ?? []),
 			...(record.legal_areas ?? []),
 			...(record.legal_basis ?? []),
-			...getCategories(record),
 			...(record.keywords ?? [])
 		];
 		const sourceValues = [
@@ -635,7 +603,6 @@
 			matchesSearch(record) &&
 			(ignoredGroup === 'countries' ||
 				matchesAny(countries, [normalizeJurisdiction(record.jurisdiction)])) &&
-			(ignoredGroup === 'categories' || matchesAny(categories, getCategories(record))) &&
 			(ignoredGroup === 'articles' || matchesAny(articles, [...(record.dsa_articles ?? []), ...(record.legal_basis ?? [])])) &&
 			(ignoredGroup === 'courts' || matchesAny(courts, [record.court])) &&
 			(ignoredGroup === 'years' || matchesAny(years, [getDecisionYear(record)]))
@@ -646,7 +613,6 @@
 		return browseCases.filter((record) => {
 			if (!matchesFilters(record, group)) return false;
 			if (group === 'countries') return matchesJurisdiction(record, option);
-			if (group === 'categories') return getCategories(record).includes(option);
 			if (group === 'articles') return [...(record.dsa_articles ?? []), ...(record.legal_basis ?? [])].includes(option);
 			if (group === 'courts') return record.court === option;
 			return getDecisionYear(record) === option;
@@ -673,7 +639,6 @@
 
 	function selectedFor(group: FilterGroup) {
 		if (group === 'countries') return countries;
-		if (group === 'categories') return categories;
 		if (group === 'articles') return articles;
 		if (group === 'courts') return courts;
 		return years;
@@ -686,7 +651,6 @@
 			: [...selected, value];
 
 		if (group === 'countries') countries = next;
-		if (group === 'categories') categories = next;
 		if (group === 'articles') articles = next;
 		if (group === 'courts') courts = next;
 		if (group === 'years') years = next;
@@ -694,7 +658,7 @@
 
 	function buildActiveChips() {
 		const chips: ActiveFilterChip[] = [];
-		const groups: FilterGroup[] = ['countries', 'categories', 'articles', 'courts', 'years'];
+		const groups: FilterGroup[] = ['countries', 'articles', 'courts', 'years'];
 
 		for (const group of groups) {
 			for (const value of selectedFor(group)) {
@@ -709,7 +673,6 @@
 		search = '';
 		searchScope = 'all';
 		countries = [];
-		categories = [];
 		articles = [];
 		courts = [];
 		years = [];
@@ -1392,7 +1355,6 @@
 							onToggleSaved={toggleSavedCase}
 							onEdit={editCase}
 							{countryLabel}
-							{getCategories}
 							{sourceLinks}
 							{sourceLabel}
 						/>
@@ -1401,7 +1363,6 @@
 							{...resultProps}
 							{getPartyValues}
 							{countryLabel}
-							{getCategories}
 							{getTimeline}
 							{getPrimarySourcesList}
 							{getSecondarySourcesList}
@@ -1421,7 +1382,6 @@
 				>
 					<CaseResultsTable
 						{...resultProps}
-						{getCategories}
 						{getTimeline}
 						{sourceLinks}
 						{sourceLabel}
