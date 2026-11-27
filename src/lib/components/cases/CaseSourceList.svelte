@@ -57,7 +57,7 @@
 
 <!-- Source URLs are validated external HTTP(S) links, not application routes. -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
-<ul class="min-w-0 space-y-2 text-sm [overflow-wrap:anywhere] text-slate-600">
+<ul class="min-w-0 space-y-2 [overflow-wrap:anywhere] text-slate-600">
 	{#each entries as entry, index (`${entry.original?.raw ?? entry.url}-${index}`)}
 		<li class="[overflow-wrap:anywhere] whitespace-pre-line">
 			{#if !entry.original?.legacy && safeHref(entry.url)}

@@ -299,7 +299,7 @@
 								{@html linkifyHtml(record.commentary)}
 							</div>
 						{:else}
-							<p class="mt-3 text-sm leading-6 text-slate-600">
+							<p class="mt-3 leading-6 text-slate-600">
 								There is no analysis on file yet. You are welcome to contribute by pitching a case
 								commentary to the <a
 									class="underline underline-offset-2 hover:text-slate-950"
@@ -342,7 +342,7 @@
 						{#if documentFiles.length}
 							<div class="mt-4 rounded-xl border border-slate-100 bg-slate-50 p-4">
 								<h3 class="font-semibold">Uploaded documents</h3>
-								<ul class="mt-2 space-y-2 text-sm text-slate-600">
+								<ul class="mt-2 space-y-2 text-slate-600">
 									{#each documentFiles as filename (filename)}
 										<li>
 											<a
@@ -363,15 +363,15 @@
 						<p class="mt-4 text-slate-500">No documents have been added yet.</p>
 					{/if}
 					{#if record.source_limitations}<div
-							class="prose mt-5 max-w-none rounded-xl bg-amber-50 p-4 text-sm text-amber-900"
+							class="prose mt-5 max-w-none rounded-xl bg-amber-50 p-4 text-amber-900"
 						>
 							{@html record.source_limitations}
 						</div>{/if}
 				</section>
 
 				<section use:reveal={100} class="rounded-xl border border-slate-200 bg-white p-6">
-					<h2 class="text-lg font-bold">Help improve this case</h2>
-					<p class="mt-3 text-sm leading-6 text-slate-600">
+					<h2 class="text-xl font-bold">Help improve this case</h2>
+					<p class="mt-3 leading-6 text-slate-600">
 						Would you like to edit or add something to this case?
 					</p>
 					<a

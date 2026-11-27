@@ -993,26 +993,12 @@
 							<div
 								class="grid grid-cols-3 items-center rounded-xl border border-white/60 bg-white/65 px-2 py-5 shadow-sm shadow-sky-900/5 backdrop-blur-md sm:px-3"
 							>
-								<div class="px-2 text-left sm:px-3">
-									<strong class="block text-xl leading-none font-bold tracking-tight text-slate-950"
-										>{caseStats.cases}</strong
-									>
-									<span class="mt-1 block text-xs font-medium text-slate-600">cases</span>
-								</div>
-								<div class="border-l border-slate-200/80 px-2 text-left sm:px-3">
-									<strong
-										class="block text-base leading-none font-bold tracking-tight text-slate-900"
-										>{caseStats.countries}</strong
-									>
-									<span class="mt-2 block text-xs font-normal text-slate-500">countries</span>
-								</div>
-								<div class="border-l border-slate-200/80 px-2 text-left sm:px-3">
-									<strong
-										class="block text-base leading-none font-bold tracking-tight text-slate-900"
-										>{caseStats.courts}</strong
-									>
-									<span class="mt-2 block text-xs font-normal text-slate-500">courts</span>
-								</div>
+								{#each (['cases', 'countries', 'courts'] as const) as label (label)}
+									<div class="border-slate-200/80 px-2 text-left not-first:border-l sm:px-3">
+										<strong class="block text-xl leading-none font-bold tracking-tight text-slate-950">{caseStats[label]}</strong>
+										<span class="mt-1 block text-xs font-medium text-slate-600">{label}</span>
+									</div>
+								{/each}
 							</div>
 						</div>
 					</div>
