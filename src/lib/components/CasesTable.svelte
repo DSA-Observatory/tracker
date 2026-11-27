@@ -655,17 +655,17 @@
 	}
 
 	function buildOptions(group: FilterGroup, options: string[]): FilterOption[] {
-		return options
-			.map((option) => ({
-				value: option,
-				label: optionLabel(group, option),
-				count: optionCount(group, option),
-				...(group === 'countries' ? { country: option } : {})
-			}))
-			.sort(
-				(a, b) =>
-					b.count - a.count || a.label.localeCompare(b.label, undefined, { numeric: true })
-			);
+		const items = options.map((option) => ({
+			value: option,
+			label: optionLabel(group, option),
+			count: optionCount(group, option),
+			...(group === 'countries' ? { country: option } : {})
+		}));
+		// Provisions already arrive in natural article order from uniqueSorted.
+		if (group === 'articles') return items;
+		return items.sort(
+			(a, b) => b.count - a.count || a.label.localeCompare(b.label, undefined, { numeric: true })
+		);
 	}
 
 	function selectedFor(group: FilterGroup) {

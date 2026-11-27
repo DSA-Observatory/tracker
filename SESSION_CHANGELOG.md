@@ -20,3 +20,7 @@ Verified production-configured build and bundled-worker preview: country pins re
 2026-11-14 — OpenCode — Read-only dependency review: `bun outdated`, live Dependabot alerts, and `bun audit --json` confirm remaining advisories in Tiptap/ProseMirror, Svelte/SvelteKit, Vite and build dependencies. Prioritized compatible security updates; MapLibre 6.18.0 has no advisory entry in this audit. No further dependency changes or application tests performed.
 2026-11-14 — OpenCode — Prepared the approved MapLibre commit/push after focused Prettier, ESLint and diff checks passed. Removed the obsolete npm lockfile (already missing current dependencies and still recording MapLibre 5); repository commands and production CI use Bun's lockfile. Other recommended library upgrades remain unapplied; no application tests run.
 2026-11-14 — OpenCode — Committed/pushed the MapLibre upgrade as 95a214e; Pages run 43618927196 succeeded. Live case-browser map loads the new same-origin bundled worker, with a nonzero canvas and no map initialization error. Production records untouched; no application tests run.
+
+2026-11-27 — OpenCode · Tracker #49: Preserved natural numeric order in the provisions filter; confirmed Articles 1–10 in sequence on localhost and captured the expanded filter.
+
+2026-11-27 — OpenCode · Tracker #49: Added the verified localhost screenshot to docs/screenshots for the issue-closing commit.
