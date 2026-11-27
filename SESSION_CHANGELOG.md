@@ -24,3 +24,5 @@ Verified production-configured build and bundled-worker preview: country pins re
 2026-11-27 — OpenCode · Tracker #49: Preserved natural numeric order in the provisions filter; confirmed Articles 1–10 in sequence on localhost and captured the expanded filter.
 
 2026-11-27 — OpenCode · Tracker #49: Added the verified localhost screenshot to docs/screenshots for the issue-closing commit.
+
+2026-11-27 — OpenCode · Tracker #48: Exposed the existing case status in the editor, added a pending-only title badge and moved Browse cases beside desktop search. Captured localhost with an illustrative record; no database writes or application tests.

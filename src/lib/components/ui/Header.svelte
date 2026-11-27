@@ -118,10 +118,11 @@
 				</button>
 			{/if}
 
-			<div class="z-10 ml-auto hidden shrink-0 items-center gap-6 sm:flex lg:gap-9">
+			<div class="z-10 hidden flex-1 items-center gap-6 sm:flex lg:gap-9">
 				{#each menuItems.filter((link) => link.title !== 'Submit') as link}
 					<a
 						class:active-nav-link={isActive(link.path)}
+						class:ml-auto={link.path === '/about'}
 						class="menu-link relative py-2 text-sm font-semibold whitespace-nowrap text-slate-600 transition hover:text-slate-950"
 						href={resolve(link.path)}
 						aria-current={isActive(link.path) ? 'page' : undefined}

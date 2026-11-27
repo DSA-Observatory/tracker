@@ -205,9 +205,14 @@
 							{/each}
 						</div>
 					{/if}
-					<h1 class="text-2xl leading-snug font-bold tracking-tight text-slate-950 sm:text-3xl">
-						{record.title}
-					</h1>
+					<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+						<h1 class="text-2xl leading-snug font-bold tracking-tight text-slate-950 sm:text-3xl">
+							{record.title}
+						</h1>
+						{#if record.status === 'pending'}
+							<span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold tracking-wide text-amber-900">DECISION PENDING</span>
+						{/if}
+					</div>
 					<div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-slate-500">
 						{#if record.jurisdiction}<span class="inline-flex items-center gap-1.5"
 								><CountryFlag country={record.jurisdiction} />{record.jurisdiction}</span

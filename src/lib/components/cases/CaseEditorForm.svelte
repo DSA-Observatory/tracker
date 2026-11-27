@@ -863,6 +863,14 @@
 									type="date"
 								/>
 							</label>
+							<label class="form-control w-full">
+								<span class="label-text mb-1 text-sm font-semibold">Case status</span>
+								<select class="select-bordered select select-sm w-full" bind:value={form.status}>
+									{#each statusOptions as status (status)}
+										<option value={status}>{status === 'pending' ? 'Decision pending' : status.charAt(0).toUpperCase() + status.slice(1)}</option>
+									{/each}
+								</select>
+							</label>
 							<label class="form-control w-full md:col-span-2">
 								<span class="label-text mb-1 text-sm font-semibold"
 									>Complete decision reference</span
