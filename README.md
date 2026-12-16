@@ -12,9 +12,9 @@ At the prototype stage, the product should behave like a curated editorial track
 
 See `ROADMAP.md` for current progress, production launch requirements, and a demo script for showing the engineering work behind the tracker.
 
-### Pre-launch access and case-page update (#40)
+### Search indexing and case-page update (#40)
 
-The HTML shell currently sends `noindex, nofollow` on every route. Pages remain accessible to anyone with the URL; this is a crawler directive, not access control or a guarantee against discovery. Crawling stays allowed in `robots.txt` so search engines can read the directive. Remove the robots meta tag in `src/app.html` only when public search indexing is approved.
+The shared static HTML shell allows indexing. The client-side layout adds `noindex, nofollow` outside the public route list and on PR previews. Case pages also exclude unavailable, unpublished and archived records. `robots.txt` allows crawling so search engines can read these directives. They depend on JavaScript rendering and do not replace PocketBase access controls.
 
 Before deploying the updated case editor, apply PocketBase migration `24_case_relationships_and_document_order.js` using the existing backup and approved production-migration procedure. It adds optional `related_cases` and `document_order` fields without changing records or publication state. Related cases are selected explicitly; public pages show published, non-archived links in either direction, not cases inferred from matching tags. File order is metadata only: reordering never replaces or deletes uploads.
 

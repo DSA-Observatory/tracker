@@ -153,6 +153,9 @@
 <svelte:head>
 	<title>{record ? `${record.title} | DSA Case Law Tracker` : 'Case | DSA Case Law Tracker'}</title>
 	<meta name="description" content={record ? stripHtml(record.summary) : 'DSA case record'} />
+	{#if error || (record && (!record.published || record.status === 'archived'))}
+		<meta name="robots" content="noindex, nofollow" />
+	{/if}
 </svelte:head>
 
 <!-- eslint-disable svelte/no-at-html-tags, svelte/no-navigation-without-resolve -->

@@ -144,9 +144,10 @@
 	</button>
 {/if}
 
-<dialog id="feedback_modal" class="modal">
+<dialog id="feedback_modal" class="modal" aria-labelledby="feedback-heading">
 	<div class="modal-box">
-		<h3 class="text-lg font-bold">Feedback</h3>
+		<h3 id="feedback-heading" class="text-lg font-bold">Feedback</h3>
+		<label for="feedback" class="sr-only">Your feedback</label>
 		<textarea
 			bind:this={textarea}
 			class="textarea mt-10 w-full"

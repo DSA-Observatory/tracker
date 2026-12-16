@@ -2,7 +2,7 @@
 	import { authStore } from '$lib/database';
 	import { resolve } from '$app/paths';
 	import LoginForm from './LoginForm.svelte';
-	let loginOpen = $state(false);
+	let loginDialog: HTMLDialogElement;
 </script>
 
 <div>
@@ -75,18 +75,18 @@
 				<button
 					type="button"
 					class="cursor-pointer py-2 text-sm font-semibold whitespace-nowrap text-slate-600 transition hover:text-slate-950"
-					onclick={() => (loginOpen = true)}>Login</button
+					aria-haspopup="dialog"
+					onclick={() => loginDialog.showModal()}>Login</button
 				>
-				<input id="login-modal" type="checkbox" class="modal-toggle" bind:checked={loginOpen} />
-				<div class="modal h-screen">
+				<dialog id="login-modal" bind:this={loginDialog} class="modal h-screen" aria-labelledby="login-heading">
 					<div class="modal-box">
 						<LoginForm />
 
 						<div class="modal-action">
-							<label for="login-modal" class="btn">Close</label>
+							<button type="button" class="btn" onclick={() => loginDialog.close()}>Close</button>
 						</div>
 					</div>
-				</div>
+				</dialog>
 			</div>
 		</div>
 	{/if}

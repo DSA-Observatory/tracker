@@ -1,15 +1,21 @@
 <script lang="ts">
 	import '../app.css';
-	import favicon from '$lib/assets/favicon.svg';
+	import { base } from '$app/paths';
+	import { page } from '$app/state';
 	import Header from '$lib/components/ui/Header.svelte';
 	import SideMenu from '$lib/components/ui/SideMenu.svelte';
 	import Footer from '$lib/components/ui/Footer.svelte';
 
 	let { children } = $props();
+	const publicRoutes = new Set([
+		'/', '/about', '/cases', '/cases/[id]', '/submit', '/feedback', '/privacy', '/policy'
+	]);
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	{#if base.includes('/pr-preview/') || !publicRoutes.has(page.route.id ?? '')}
+		<meta name="robots" content="noindex, nofollow" />
+	{/if}
 </svelte:head>
 
 <div class="site-shell">

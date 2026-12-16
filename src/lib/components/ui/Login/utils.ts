@@ -1,10 +1,8 @@
 import type { AuthError } from './types';
 
 export function closeLoginModal() {
-	const modalCheckbox = document.getElementById('login-modal') as HTMLInputElement;
-	if (modalCheckbox) {
-		modalCheckbox.checked = false;
-	}
+	const dialog = document.getElementById('login-modal');
+	if (dialog instanceof HTMLDialogElement) dialog.close();
 }
 
 export function getAuthErrorMessage(error: unknown): string {

@@ -10,9 +10,9 @@
 </script>
 
 <div class="p-5">
-	<h1 class="mb-5 text-center text-2xl font-bold">
+	<h2 id="login-heading" class="mb-5 text-center text-2xl font-bold">
 		{isRegistering ? 'Create Account' : 'Login Access'}
-	</h1>
+	</h2>
 
 	<div class="flex flex-col gap-4">
 		{#if isRegistering}
