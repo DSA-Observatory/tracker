@@ -20,7 +20,7 @@ This is a pilot project, and our database is not yet comprehensive. As our work 
 
 In future, the tracker may expand to cover other categories of litigation, including litigation under other EU legislation and other forms of enforcement.
 
-## Get involved!
+## Get involved
 
 We welcome your input on the following:
 
