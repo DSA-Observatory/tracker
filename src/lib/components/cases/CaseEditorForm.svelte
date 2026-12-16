@@ -52,6 +52,12 @@
 	let primarySources = $state<SourceEntry[]>([]);
 	let secondarySources = $state<SourceEntry[]>([]);
 	let currentRecord = $state<CaseRecord>();
+	// Keep existing non-pending statuses intact when editors toggle the label off again.
+	let noLabelStatus = $derived.by(() => {
+		if (form.status !== 'pending') return form.status;
+		if (currentRecord?.status && currentRecord.status !== 'pending') return currentRecord.status;
+		return form.published ? 'published' : 'draft';
+	});
 	let originatingSubmission = $state<CaseSubmissionRecord>();
 	let fileToken = $state('');
 	let existingDocuments = $state<string[]>([]);
@@ -868,11 +874,10 @@
 								/>
 							</label>
 							<label class="form-control w-full">
-								<span class="label-text mb-1 text-sm font-semibold">Case status</span>
+								<span class="label-text mb-1 text-sm font-semibold">Case label</span>
 								<select class="select-bordered select select-sm w-full" bind:value={form.status}>
-									{#each statusOptions as status (status)}
-										<option value={status}>{status === 'pending' ? 'Decision pending' : status.charAt(0).toUpperCase() + status.slice(1)}</option>
-									{/each}
+									<option value={noLabelStatus}>No label</option>
+									<option value="pending">Decision pending</option>
 								</select>
 							</label>
 							<label class="form-control w-full md:col-span-2">
@@ -1142,7 +1147,7 @@
 						<div class="mt-4 grid gap-3 md:grid-cols-3">
 							<div class="form-control w-full md:col-span-3">
 								<span class="label-text mb-1 text-sm font-semibold">Summary</span>
-								<CaseSummaryEditor label="Summary" bind:value={form.summary} />
+								<CaseSummaryEditor label="Summary" allowJustify bind:value={form.summary} />
 							</div>
 							<div class="form-control w-full md:col-span-3">
 								<span class="label-text mb-1 text-sm font-semibold">Analysis</span>

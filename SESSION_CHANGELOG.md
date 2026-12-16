@@ -38,3 +38,73 @@ Verified production-configured build and bundled-worker preview: country pins re
 2026-11-27 — OpenCode · Tracker #43: Removed category controls, search/filter state, labels and export columns without deleting historical data. Captured the case overview and editor on localhost.
 
 2026-11-27 — OpenCode · Tracker #45: Included both review screenshots with the related-case picker for commit; referenced the issue without automatic closure so collaborators can decide.
+
+- 2026-11-27 · OpenCode · Invoice reconciliation: compared the March offer and kickoff scope with tracker implementation and delivery records; flagged optional-fee approval, handover and prior billing for confirmation.
+
+- 2026-11-27 · OpenCode · Created a private draft delivery invoice PDF using the illustrative scope; no balance asserted or invoice issued.
+
+- 2026-11-27 · OpenCode · Prepared separate development delivery invoice and five-year hosting contract drafts; checked PDF pagination and extracted endings.
+
+- 2026-11-27 · OpenCode · Revised both invoice PDF filenames to core development only plus a reference to separately billed five-year hosting; checked extracted invoice wording.
+
+- 2026-11-27 · OpenCode · Clarified independent client control of provider accounts during hosting and after exit; checked the updated agreement PDF text.
+
+2026-11-27 — OpenCode · Tracker: Reopened #43, #44 and #46–49 for reviewer sign-off; verified all seven issues #43–49 are open.
+
+- 2026-11-27 · OpenCode · Created a two-page client handoff distinguishing core offer allocations, additional work without separate charges, and outstanding hosting/access actions; checked exported PDF text and page count.
+
+- 2026-11-27 · OpenCode · Proposed a five-year managed hosting fee based on a stated infrastructure allowance and maintenance time at the offer rate; no contract price changed.
+
+- 2026-11-27 · OpenCode · Aligned hosting agreement, invoice and handoff drafts at €15/month hosting only; confirmed five-year price in exported PDFs.
+
+- 2026-11-27 · OpenCode · Added optional future changes at €110/hour with written estimate approval to the three delivery drafts; confirmed rate in exported PDFs.
+
+- 2026-11-27 · OpenCode · Rendered a print copy from offer v1, checked totals and acceptance section, and submitted one copy to the default Brother printer.
+
+- 2026-11-27 · OpenCode · Added standalone client administrator quick guide based on editor implementation; checked one-page PDF export. Hands-on onboarding remains unconfirmed.
+
+2026-11-28 — OpenCode · Tracker #45: Reviewer approved the related-case picker without requesting changes; verified the issue is closed. No issue state change made.
+
+- 2026-12-07 · OpenCode · Tracker: Checked OVHcloud VPS-1 public pricing and estimated 24-month hosting costs and managed-service billing; no order placed.
+
+- 2026-12-07 · OpenCode · Tracker: Drafted client quote wording for setup, 24 months of hosting, and daily off-site backups with defined retention.
+
+- 2026-12-07 · OpenCode · Tracker: Checked local and origin branches for the requested Codex RC source; no Codex branch found and nothing installed.
+
+- 2026-12-07 · OpenCode · Tracker: Verified OVHcloud France VPS-1 public catalog lists monthly, 6-month upfront, and 12-month upfront terms; no 24- or 36-month option listed.
+
+- 2026-12-07 · OpenCode · Tracker: Verified Dutch OVHcloud VPS-1 catalogue pricing at 21% VAT; 12 months is approximately €55.32 gross.
+
+- 2026-12-07 · OpenCode · Tracker: Updated the client quote to €150 gross setup and three €120 gross annual hosting fees, with a 21% Dutch VAT breakdown.
+
+- 2026-12-07 · OpenCode · Tracker: Checked Dutch tax authority guidance on input VAT deductions and reverse charging for the hosting quote.
+
+- 2026-12-07 · OpenCode · Tracker: Found OVHcloud documentation listing Amsterdam as a VPS Local Zone; exact checkout availability and pricing not verified.
+
+- 2026-12-07 · OpenCode · Tracker: Updated the quote to €9.82/month incl. VAT, billed annually, with optional one-, two-, and three-year terms.
+
+- 2026-12-11 · OpenCode · Tracker: Recorded client acceptance of the two-year hosting term and prepared an invoice handoff with first-year billing and Dutch VAT breakdown.
+
+- 2026-12-11 · OpenCode · Drafted the accepted two-year hosting deal’s first invoice only; checked PDF totals. No agreed start date found in the Second Brain project records; left pending.
+
+- 2026-12-16 · OpenCode · Tracker launch: Located the published Bits of Freedom / Meta Amsterdam ruling and appeal, their Article 38 tags and public court links for a social film. Selected a public-only capture workflow.
+
+- 2026-12-16 · OpenCode · Tracker launch: Captured 35 desktop views, 25 mobile views and 50 public UI details; inspected contact sheets, replaced incomplete map captures and omitted the overlapping phone hero. Modeled the hook, Netherlands pin and DSA key in Blender.
+
+- 2026-12-16 · OpenCode · Tracker launch: Finished the 16-second script, prompt, SRT, six vertical frames, six editable Blender props and 36 compositing layers/variants. Inspected the art and confirmed the Downloads ZIP inventories (24-file brief and 192-file production kit); no film rendered or published.
+
+- 2026-12-16 · OpenCode · Tracker presentation: Read the handoff and sampled the prior review MP4, isolated all 21 UHD map marker centers, and selected matching unfiltered browse captures for a local HyperFrames edit. Source media remains unchanged.
+
+- 2026-12-16 · OpenCode · Tracker presentation: Authored the local HyperFrames compositions, extracted authentic UI textures and synthesized two original stereo stems. The first-pass render is queued for macOS memory pressure; no final video verified yet.
+
+- 2026-12-16 · OpenCode · Lighthouse: Traced the indexing block to the intentional pre-launch robots tag and found an unlabeled feedback textarea. The report excerpt does not identify the failing element; no audit rerun or launch change.
+
+- 2026-12-16 · OpenCode · Tracker launch: Removed global noindex, added client-side route and case exclusions, labeled feedback and replaced the login checkbox with a named native dialog. git diff --check passed; not deployed or rescored.
+
+- 2026-12-16 · OpenCode · Launch: Local desktop Lighthouse 13.4.1 on static build with isolated PocketBase scored 98/100/100/100 after favicon fix. Pushed 7b458c6 and confirmed origin/main; production scores not measured.
+
+- 2026-12-16 · OpenCode · Tracker: Confirmed origin/main at 7b458c6 and successful Deploy GitHub Pages workflow 49776813493.
+
+- 2026-12-16 · OpenCode · Tracker #50: Inspected the justification request and located the Tiptap summary toolbar and public HTML renderers. No application changes.
+- 2026-12-16 · OpenCode · Tracker #50: Added a summary-only Justify text toggle with paragraph HTML persistence and accessible pressed state. Component diff whitespace check passed; no application tests run.
+- 2026-12-16 · OpenCode · Tracker #48: Limited Case label to No label and Decision pending, preserving existing non-pending statuses and separate publication controls. Diff whitespace check passed; no tests run.

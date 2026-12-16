@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
-	import { Editor } from '@tiptap/core';
+	import { Editor, Extension } from '@tiptap/core';
 	import StarterKit from '@tiptap/starter-kit';
+	import IconJustify from '~icons/lucide/text-align-justify';
 	import IconBold from '~icons/lucide/bold';
 	import IconHeading2 from '~icons/lucide/heading-2';
 	import IconItalic from '~icons/lucide/italic';
@@ -14,7 +15,29 @@
 	import IconUnderline from '~icons/lucide/underline';
 	import IconUndo from '~icons/lucide/undo-2';
 
-	let { value = $bindable(''), label = 'Editorial summary' }: { value: string; label?: string } = $props();
+	let {
+		value = $bindable(''),
+		label = 'Editorial summary',
+		allowJustify = false
+	}: { value: string; label?: string; allowJustify?: boolean } = $props();
+
+	const paragraphJustification = Extension.create({
+		name: 'paragraphJustification',
+		addGlobalAttributes() {
+			return [
+				{
+					types: ['paragraph'],
+					attributes: {
+						justified: {
+							default: false,
+							parseHTML: (element) => element.style.textAlign === 'justify',
+							renderHTML: ({ justified }) => (justified ? { style: 'text-align: justify' } : {})
+						}
+					}
+				}
+			];
+		}
+	});
 
 	let editorElement: HTMLDivElement;
 	let editor = $state<Editor | null>(null);
@@ -25,6 +48,7 @@
 		underline: false,
 		heading2: false,
 		paragraph: false,
+		justified: false,
 		bulletList: false,
 		orderedList: false,
 		blockquote: false,
@@ -38,6 +62,7 @@
 				attributes: { role: 'textbox', 'aria-label': label, 'aria-multiline': 'true' }
 			},
 			extensions: [
+				...(allowJustify ? [paragraphJustification] : []),
 				StarterKit.configure({
 					link: {
 						openOnClick: false,
@@ -104,6 +129,7 @@
 			underline: hasContent && editor.isActive('underline'),
 			heading2: editor.isActive('heading', { level: 2 }),
 			paragraph: editor.isActive('paragraph'),
+			justified: editor.isActive('paragraph', { justified: true }),
 			bulletList: editor.isActive('bulletList'),
 			orderedList: editor.isActive('orderedList'),
 			blockquote: editor.isActive('blockquote'),
@@ -164,6 +190,22 @@
 				runToolbarCommand(event, () => editor?.chain().focus().setParagraph().run())}
 			><IconPilcrow /></button
 		>
+		{#if allowJustify}
+			<button
+				class:active={active.justified}
+				type="button"
+				title="Justify text"
+				aria-label="Justify text"
+				aria-pressed={active.justified}
+				onpointerdown={(event) => event.preventDefault()}
+				onclick={() =>
+					editor
+						?.chain()
+						.focus()
+						.updateAttributes('paragraph', { justified: !active.justified })
+						.run()}><IconJustify /></button
+			>
+		{/if}
 		<button
 			class:active={active.bulletList}
 			type="button"
