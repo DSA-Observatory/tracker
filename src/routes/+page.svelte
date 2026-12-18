@@ -51,6 +51,13 @@
 			</div>
 		</div>
 	</section>
+
+	<section class="public-enforcement-band" aria-label="Public enforcement of the DSA">
+		<p>
+			Our tracker only covers private litigation. For national authorities enforcing the DSA, we
+			recommend the <a href="https://dscdb.edri.org/" target="_blank" rel="noopener noreferrer">EDRi DSC Database<span class="sr-only"> (opens in a new tab)</span></a>.
+		</p>
+	</section>
 </main>
 
 <style>
@@ -78,6 +85,10 @@
 	.hero-map-link { display: inline-block; margin-top: 1.25rem; font-size: .8rem; color: color-mix(in oklab, var(--color-base-content) 65%, transparent); }
 	.hero-map-link:hover { text-decoration: underline; }
 	.contribution-strip { display: flex; align-items: center; justify-content: space-between; gap: 2rem; width: 100%; max-width: 56rem; align-self: center; margin-top: 5rem; padding: 1.5rem 0; border-top: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent); pointer-events: auto; }
+	.public-enforcement-band { width: min(100% - 3rem, 56rem); margin: 0 auto; padding: 2rem 0 3.5rem; border-top: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent); text-align: center; }
+	.public-enforcement-band p { font-size: .95rem; line-height: 1.65; color: color-mix(in oklab, var(--color-base-content) 75%, transparent); }
+	.public-enforcement-band a { font-weight: 700; color: var(--color-base-content); text-decoration: underline; text-underline-offset: .25rem; }
+	.public-enforcement-band a:hover { text-decoration-thickness: 2px; }
 	@media (max-width: 640px) {
 		.contribution-strip { flex-direction: column; gap: 1.5rem; text-align: center; }
 	}
