@@ -1,3 +1,0 @@
-# Allow crawlers to read page-specific indexing directives.
-User-agent: *
-Disallow:
