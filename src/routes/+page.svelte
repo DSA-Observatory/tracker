@@ -56,7 +56,7 @@
 		<h2 id="public-enforcement-heading">Interested in public enforcement?</h2>
 		<p>
 			Our tracker only covers private litigation. For national authorities enforcing the DSA, we
-			recommend the <a href="https://dscdb.edri.org/" target="_blank" rel="noopener noreferrer">EDRi DSC Database<span aria-hidden="true"> ↗︎</span><span class="sr-only"> (opens in a new tab)</span></a>.
+			recommend the <a href="https://dscdb.edri.org/" target="_blank" rel="noopener noreferrer">EDRi DSC Database<span class="sr-only"> (opens in a new tab)</span></a>.
 		</p>
 	</section>
 </main>
